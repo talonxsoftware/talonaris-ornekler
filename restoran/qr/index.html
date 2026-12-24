@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kırk Kat · Menü</title>
+<meta name="description" content="Kırk Kat menüsü: yemekleri masanızda gerçek boyutunda 3D görün.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22 fill=%22%23b3412a%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f3ecdf">
+<meta name="robots" content="noindex">
+<link rel="preload" href="varlik/fontlar/serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>:root{--kagit:#f3ecdf;--kagitKoyu:#e8dfcd;--murekkep:#1f1a15;--soluk:#6e6255;--vurgu:#b3412a;--vurguUstu:#fff8ee}
+/* QR 3D Menü — şablon stili. Renkler menu.json "tema"dan :root'a yazılır (yap.mjs). */
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(varlik/fontlar/serif-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(varlik/fontlar/serif-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url(varlik/fontlar/serif-italic-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url(varlik/fontlar/serif-italic-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url(varlik/fontlar/grotesk-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url(varlik/fontlar/grotesk-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  --cizgi: color-mix(in srgb, var(--murekkep) 22%, transparent);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --kenar: clamp(18px, 5vw, 32px);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+body {
+  margin: 0; background: var(--kagit); color: var(--murekkep);
+  font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased;
+  /* kâğıt dokusu: tek, durağan, önceden hazırlanmış gürültü */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  padding-bottom: 96px;
+}
+button, input, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 3px; border-radius: 6px; }
+.gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- başlık ---------- */
+.ust { padding: 28px var(--kenar) 18px; max-width: 760px; margin: 0 auto; }
+.ust-satir { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--soluk); }
+.masa { border: 1px solid var(--murekkep); color: var(--murekkep); border-radius: 999px; padding: 4px 12px; letter-spacing: .1em; font-weight: 600; }
+.masa[hidden] { display: none; }
+.ad { font: 400 clamp(64px, 21vw, 128px)/.86 var(--serif); letter-spacing: -.02em; margin: 26px 0 0; }
+.ad em { display: block; font-style: italic; font-size: .36em; letter-spacing: 0; color: var(--vurgu); margin-top: 10px; line-height: 1; }
+.vaat { display: flex; gap: 12px; align-items: flex-start; margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--murekkep); font-size: 14px; color: var(--soluk); }
+.vaat svg { flex: none; width: 34px; height: 34px; color: var(--vurgu); }
+.vaat b { color: var(--murekkep); font-weight: 600; }
+
+/* ---------- kategori şeridi ---------- */
+.serit { position: sticky; top: 0; z-index: 5; background: var(--kagit); border-bottom: 1px solid var(--cizgi); }
+.serit ol { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; list-style: none; margin: 0 auto; padding: 8px var(--kenar); max-width: 760px; }
+.serit ol::-webkit-scrollbar { display: none; }
+.serit a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; text-decoration: none; white-space: nowrap; font-size: 15px; color: var(--soluk); transition: color .2s, background-color .2s; }
+.serit a[aria-current="true"] { background: var(--murekkep); color: var(--kagit); }
+
+/* ---------- bölüm ---------- */
+main { max-width: 760px; margin: 0 auto; padding: 0 var(--kenar); }
+.bolum { padding-top: 44px; }
+.bolum-bas { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline; margin-bottom: 18px; }
+.bolum-no { font: italic 400 18px var(--serif); color: var(--vurgu); }
+.bolum h2 { font: 400 clamp(34px, 9vw, 46px)/1 var(--serif); margin: 0; letter-spacing: -.01em; }
+.bolum-bas p { grid-column: 2; margin: 8px 0 0; color: var(--soluk); font-size: 14px; max-width: 46ch; }
+
+/* ---------- 3D'li yemek kartı ---------- */
+.eser { display: grid; grid-template-columns: minmax(0, 46%) 1fr; gap: 14px 18px; padding: 20px 0 24px; border-top: 1px solid var(--cizgi); }
+.eser:first-of-type { border-top: 0; }
+.eser figure { margin: 0; position: relative; align-self: start; }
+.eser img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.etiket { position: absolute; top: 0; left: 0; font: italic 400 15px var(--serif); background: var(--vurgu); color: var(--vurguUstu); padding: 2px 10px 3px; border-radius: 0 0 10px 0; }
+/* ölçü çizgisi: teknik çizim gibi, iki uçta tik */
+.olcu { position: relative; margin-top: 6px; height: 18px; color: var(--murekkep); }
+.olcu::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 1px; background: currentColor; transform-origin: center; transform: scaleX(var(--cek, 1)); transition: transform .9s var(--ease) .2s; }
+.olcu i, .olcu i + i { position: absolute; top: 3px; width: 1px; height: 11px; background: currentColor; left: 0; }
+.olcu i + i { left: auto; right: 0; }
+.olcu span { position: absolute; left: 50%; top: 0; transform: translateX(-50%); background: var(--kagit); padding: 0 6px; font: 600 11px/17px var(--sans); letter-spacing: .08em; white-space: nowrap; }
+.eser-yazi { display: flex; flex-direction: column; min-width: 0; }
+.eser h3 { font: 400 clamp(25px, 6.6vw, 32px)/1.02 var(--serif); margin: 2px 0 8px; }
+.eser p { margin: 0; font-size: 14px; color: var(--soluk); }
+.alerjen { margin-top: 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--soluk); }
+.fiyat { font: italic 400 26px/1 var(--serif); margin: 14px 0 0; }
+.fiyat small { font: 600 11px var(--sans); letter-spacing: .1em; font-style: normal; margin-left: 3px; }
+.dugmeler { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.dugmeler .d:only-child { grid-column: 1 / -1; }
+.d { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--murekkep); background: transparent; cursor: pointer; font-weight: 600; font-size: 14px; text-decoration: none; transition: transform .15s var(--ease), background-color .2s, color .2s; touch-action: manipulation; }
+.d:active { transform: scale(.97); }
+.d svg { width: 18px; height: 18px; flex: none; }
+.d-ana { background: var(--vurgu); border-color: var(--vurgu); color: var(--vurguUstu); }
+.d-koyu { background: var(--murekkep); border-color: var(--murekkep); color: var(--kagit); }
+.d[disabled] { opacity: .4; cursor: default; }
+
+/* ---------- düz satır (noktalı çizgi) ---------- */
+.satirlar { list-style: none; margin: 0; padding: 0; }
+.satir { display: grid; grid-template-columns: 1fr auto 44px; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--cizgi); }
+.satir:first-child { border-top: 0; }
+.satir-bas { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.satir h3 { font: 400 22px/1.1 var(--serif); margin: 0; white-space: nowrap; }
+.satir-bas::after { content: ""; flex: 1; min-width: 16px; border-bottom: 1.5px dotted color-mix(in srgb, var(--murekkep) 45%, transparent); transform: translateY(-4px); }
+.satir > p { grid-column: 1 / -1; grid-row: 2; margin: -4px 0 0; font-size: 13px; color: var(--soluk); }
+.satir .fiyat { margin: 0; font-size: 22px; }
+.arti { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--murekkep); background: transparent; display: grid; place-items: center; cursor: pointer; padding: 0; transition: transform .15s var(--ease); }
+.arti:active { transform: scale(.92); }
+.arti svg { width: 18px; height: 18px; }
+.arti[data-adet]:not([data-adet="0"]) { background: var(--murekkep); color: var(--kagit); }
+
+.dip { max-width: 760px; margin: 48px auto 0; padding: 18px var(--kenar) 0; border-top: 1px solid var(--murekkep); font-size: 12px; color: var(--soluk); }
+.dip p { margin: 0 0 6px; }
+
+/* ---------- alt çubuk ---------- */
+.cubuk { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; gap: 8px; justify-content: center; padding: 10px var(--kenar) calc(10px + env(safe-area-inset-bottom)); background: var(--kagit); border-top: 1px solid var(--murekkep); }
+.cubuk .d { flex: 1; max-width: 340px; }
+.sayac { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--vurguUstu); color: var(--vurgu); font-size: 12px; }
+
+/* ---------- pencereler ---------- */
+dialog { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 760px; max-height: 92dvh; background: var(--kagit); color: var(--murekkep); border-radius: 22px 22px 0 0; }
+dialog::backdrop { background: rgb(20 16 12 / .55); }
+dialog[open] { animation: cik .42s var(--ease); }
+@keyframes cik { from { transform: translateY(40px); opacity: 0; } }
+.pen-bas { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px var(--kenar) 8px; }
+.pen-bas h2 { font: 400 32px/1 var(--serif); margin: 0; }
+.pen-bas p { margin: 6px 0 0; font-size: 13px; color: var(--soluk); }
+.kapat { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--cizgi); background: transparent; display: grid; place-items: center; cursor: pointer; }
+.kapat svg { width: 18px; height: 18px; }
+.sahne { position: relative; height: min(58dvh, 520px); margin: 0 var(--kenar); border-radius: 16px; background: var(--kagitKoyu); overflow: hidden; }
+.sahne model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
+.yukleme { position: absolute; left: 16px; right: 16px; bottom: 14px; height: 3px; background: var(--cizgi); border-radius: 3px; overflow: hidden; }
+.yukleme i { display: block; height: 100%; background: var(--vurgu); transform-origin: left; transform: scaleX(var(--yuzde, 0)); transition: transform .2s; }
+.yukleme[hidden] { display: none; }
+.pen-alt { padding: 14px var(--kenar) calc(18px + env(safe-area-inset-bottom)); display: grid; gap: 10px; }
+.pen-alt .d { width: 100%; min-height: 52px; font-size: 16px; }
+.not { margin: 0; font-size: 13px; color: var(--soluk); text-align: center; }
+.not[hidden], .d[hidden] { display: none; }
+
+.sepet-liste { list-style: none; margin: 0; padding: 0 var(--kenar); max-height: 42dvh; overflow: auto; }
+.sepet-liste li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--cizgi); }
+.sepet-liste li:first-child { border-top: 0; }
+.sepet-liste b { font: 400 21px/1.1 var(--serif); }
+.adet { display: flex; align-items: center; gap: 4px; }
+.adet button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--cizgi); background: transparent; cursor: pointer; font-size: 20px; line-height: 1; }
+.adet output { min-width: 22px; text-align: center; font-weight: 600; }
+.toplam { display: flex; justify-content: space-between; align-items: baseline; padding: 12px var(--kenar) 0; border-top: 1px solid var(--murekkep); margin: 6px var(--kenar) 0; padding-left: 0; padding-right: 0; }
+.toplam span:last-child { font: italic 400 30px var(--serif); }
+.alan { display: grid; gap: 4px; font-size: 13px; color: var(--soluk); }
+.alan input, .alan textarea { width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--cizgi); background: color-mix(in srgb, var(--vurguUstu) 60%, transparent); color: var(--murekkep); font-size: 16px; }
+.alan textarea { min-height: 64px; resize: vertical; }
+
+/* ---------- giriş hareketi (yalnız transform + opacity) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .gir { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--s, 0) * 70ms); }
+  .js .gir.gorundu { opacity: 1; transform: none; }
+  .js .eser:not(.gorundu) .olcu::before { --cek: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] { animation: none; }
+  .olcu::before, .d, .arti { transition: none; }
+}
+@media (min-width: 640px) {
+  .eser { grid-template-columns: 280px 1fr; gap: 28px; }
+}
+</style>
+</head><body>
+<header class="ust">
+  <div class="ust-satir"><span>Fırın &amp; Kahve · Antalya</span><span class="masa" id="masa" hidden></span></div>
+  <h1 class="ad">Kırk Kat<em>Fırın &amp; Kahve</em></h1>
+  <p class="vaat"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 24h34M8 24l-2 11M32 24l2 11"/><ellipse cx="20" cy="18" rx="9" ry="3"/><path d="M11 18c0-5 4-9 9-9s9 4 9 9"/><path d="M20 5v-2M16 6l-1-2M24 6l1-2" stroke-linecap="round"/></svg><span><b>Yemeği sipariş etmeden masanızda görün.</b> “Masada gör”e dokunun, gerçek boyutuyla masanıza yerleşsin.</span></p>
+</header>
+<nav class="serit" aria-label="Menü bölümleri"><ol><li><a href="#firin" aria-current="false">Fırından</a></li><li><a href="#pasta" aria-current="false">Bütün Pastalar</a></li><li><a href="#kahve" aria-current="false">Kahve &amp; İçecek</a></li></ol></nav>
+<main><section class="bolum" id="firin" aria-labelledby="b-firin">
+  <div class="bolum-bas gir"><span class="bolum-no">N° 01</span><h2 id="b-firin">Fırından</h2><p>Her sabah 06.00'da, kırk kat tereyağlı hamurla.</p></div>
+  <article class="eser gir" style="--s:0">
+  <figure><span class="etiket">Günün ilki</span>
+    <img src="varlik/gorseller/kruvasan.webp" alt="Tereyağlı Kruvasan" width="720" height="720" loading="lazy" decoding="async">
+    <div class="olcu" aria-label="Gerçek boyut 20 cm"><i></i><i></i><span>20 cm</span></div></figure>
+  <div class="eser-yazi"><h3>Tereyağlı Kruvasan</h3><p>72 saat dinlenmiş hamur, Normandiya tereyağı, çıtır kabuk.</p><div class="alerjen">İçerir: Gluten · Süt · Yumurta</div><div class="fiyat">95<small>TL</small></div></div>
+    <div class="dugmeler"><button type="button" class="d d-ana" data-3d="kruvasan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Masada gör<span class="gizli">: Tereyağlı Kruvasan</span></button>
+    <button type="button" class="d" data-ekle="kruvasan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ekle</button></div></article></section>
+<section class="bolum" id="pasta" aria-labelledby="b-pasta">
+  <div class="bolum-bas gir"><span class="bolum-no">N° 02</span><h2 id="b-pasta">Bütün Pastalar</h2><p>Masaya bütün gelir, 8 dilim. Paket servis için bir gün önceden söyleyin.</p></div>
+  <article class="eser gir" style="--s:0">
+  <figure>
+    <img src="varlik/gorseller/havuclu-kek.webp" alt="Havuçlu Kek" width="720" height="720" loading="lazy" decoding="async">
+    <div class="olcu" aria-label="Gerçek boyut ⌀ 22,5 cm"><i></i><i></i><span>⌀ 22,5 cm</span></div></figure>
+  <div class="eser-yazi"><h3>Havuçlu Kek</h3><p>Tarçın, ceviz ve krem peynirli kaymak; üstü kavrulmuş ceviz.</p><div class="alerjen">İçerir: Gluten · Süt · Yumurta · Kuruyemiş</div><div class="fiyat">780<small>TL</small></div></div>
+    <div class="dugmeler"><button type="button" class="d d-ana" data-3d="havuclu-kek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Masada gör<span class="gizli">: Havuçlu Kek</span></button>
+    <button type="button" class="d" data-ekle="havuclu-kek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ekle</button></div></article><article class="eser gir" style="--s:1">
+  <figure><span class="etiket">Şefin seçimi</span>
+    <img src="varlik/gorseller/cilekli-pasta.webp" alt="Çilekli Çikolatalı Pasta" width="720" height="720" loading="lazy" decoding="async">
+    <div class="olcu" aria-label="Gerçek boyut ⌀ 24 cm"><i></i><i></i><span>⌀ 24 cm</span></div></figure>
+  <div class="eser-yazi"><h3>Çilekli Çikolatalı Pasta</h3><p>Bitter ganaj, mevsim çileği, kakaolu pandispanya.</p><div class="alerjen">İçerir: Gluten · Süt · Yumurta · Soya</div><div class="fiyat">920<small>TL</small></div></div>
+    <div class="dugmeler"><button type="button" class="d d-ana" data-3d="cilekli-pasta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Masada gör<span class="gizli">: Çilekli Çikolatalı Pasta</span></button>
+    <button type="button" class="d" data-ekle="cilekli-pasta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ekle</button></div></article></section>
+<section class="bolum" id="kahve" aria-labelledby="b-kahve">
+  <div class="bolum-bas gir"><span class="bolum-no">N° 03</span><h2 id="b-kahve">Kahve &amp; İçecek</h2></div>
+  <ul class="satirlar"><li class="satir gir" style="--s:0"><div class="satir-bas"><h3>Türk Kahvesi</h3></div><div class="fiyat">85<small>TL</small></div>
+  <button type="button" class="arti" data-ekle="turk-kahvesi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <p>Közde, yanında lokum.</p></li><li class="satir gir" style="--s:1"><div class="satir-bas"><h3>Filtre Kahve</h3></div><div class="fiyat">110<small>TL</small></div>
+  <button type="button" class="arti" data-ekle="filtre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <p>Günün çekirdeği, V60 ile.</p></li><li class="satir gir" style="--s:2"><div class="satir-bas"><h3>Flat White</h3></div><div class="fiyat">125<small>TL</small></div>
+  <button type="button" class="arti" data-ekle="flat-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <p>Çift shot, ipeksi süt. <span class="alerjen">· Süt</span></p></li><li class="satir gir" style="--s:3"><div class="satir-bas"><h3>Taze Portakal Suyu</h3></div><div class="fiyat">120<small>TL</small></div>
+  <button type="button" class="arti" data-ekle="portakal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <p>Finike portakalı, sipariş üzerine sıkılır.</p></li></ul></section></main>
+<footer class="dip"><p>Fiyatlara KDV dahildir. Alerjen bilgisi için lütfen çalışanlarımıza danışın.</p><p>Kırk Kat · <a href="tel:+905000000000">+90 500 000 00 00</a></p>
+  <p>Bu bir örnek menüdür · Talonaris QR 3D Menü</p></footer>
+<div class="cubuk">
+  <button type="button" class="d" id="garson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 17h16M6 17v-5a6 6 0 0 1 12 0v5M12 4V3M10 20h4"/></svg>Garsonu çağır</button>
+  <button type="button" class="d d-koyu" id="sepet-ac" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Siparişim <span class="sayac" id="sepet-sayac">0</span></button>
+</div>
+
+<dialog id="izle" aria-labelledby="izle-ad">
+  <div class="pen-bas"><div><h2 id="izle-ad"></h2><p id="izle-olcu"></p></div><button type="button" class="kapat" data-kapat aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sahne" id="sahne"><div class="yukleme" id="yukleme"><i></i></div></div>
+  <div class="pen-alt"><button type="button" class="d d-ana" id="ar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Masaya yerleştir</button><p class="not" id="ar-not" hidden></p>
+    <p class="not">Parmağınızla çevirin. Masaya yerleştirince yemek gerçek boyutunda görünür.</p></div>
+</dialog>
+<dialog id="sepet" aria-labelledby="sepet-bas">
+  <div class="pen-bas"><div><h2 id="sepet-bas">Siparişim</h2><p>WhatsApp ile işletmeye gönderilir.</p></div><button type="button" class="kapat" data-kapat aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <ul class="sepet-liste" id="sepet-liste"></ul>
+  <div class="toplam" style="margin:6px var(--kenar) 0"><span>Toplam</span><span id="sepet-toplam">0 TL</span></div>
+  <form class="pen-alt" id="sepet-form">
+    <label class="alan">Masa numarası<input id="sepet-masa" inputmode="numeric" maxlength="8" autocomplete="off" required></label>
+    <label class="alan">Not (isteğe bağlı)<textarea id="sepet-not" maxlength="300"></textarea></label>
+    <button class="d d-ana" type="submit">WhatsApp ile gönder</button>
+  </form>
+</dialog>
+<dialog id="masa-pen" aria-labelledby="masa-bas">
+  <div class="pen-bas"><div><h2 id="masa-bas">Masa numaranız?</h2><p>Masadaki kartta yazıyor.</p></div><button type="button" class="kapat" data-kapat aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <form class="pen-alt" id="masa-form"><label class="alan">Masa numarası<input id="masa-gir" inputmode="numeric" maxlength="8" autocomplete="off" required></label>
+    <button class="d d-ana" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 17h16M6 17v-5a6 6 0 0 1 12 0v5M12 4V3M10 20h4"/></svg>Garsonu çağır</button></form>
+</dialog>
+<script type="application/json" id="veri">{"isletme":{"ad":"Kırk Kat","whatsapp":"905000000000"},"yemekler":{"kruvasan":{"ad":"Tereyağlı Kruvasan","fiyat":95,"model":"varlik/modeller/kruvasan.glb","olcu":{"en":20,"yukseklik":6.2,"derinlik":7.6}},"havuclu-kek":{"ad":"Havuçlu Kek","fiyat":780,"model":"varlik/modeller/havuclu-kek.glb","olcu":{"en":22.5,"yukseklik":9.7,"derinlik":22.5}},"cilekli-pasta":{"ad":"Çilekli Çikolatalı Pasta","fiyat":920,"model":"varlik/modeller/cilekli-pasta.glb","olcu":{"en":24,"yukseklik":7.8,"derinlik":23.6}},"turk-kahvesi":{"ad":"Türk Kahvesi","fiyat":85},"filtre":{"ad":"Filtre Kahve","fiyat":110},"flat-white":{"ad":"Flat White","fiyat":125},"portakal":{"ad":"Taze Portakal Suyu","fiyat":120}}}</script>
+<script>// QR 3D Menü — çalışma zamanı. Bağımlılık yok; model-viewer yalnız "Masada gör"e basılınca yüklenir.
+(() => {
+  const VERI = JSON.parse(document.getElementById('veri').textContent);
+  const { isletme, yemekler } = VERI;
+  const $ = (s, k = document) => k.querySelector(s);
+  const $$ = (s, k = document) => [...k.querySelectorAll(s)];
+  const tl = (n) => n.toLocaleString('tr-TR') + ' TL';
+  document.documentElement.classList.add('js');
+
+  // ---------- masa numarası (?masa=12) ----------
+  const masaHam = new URLSearchParams(location.search).get('masa') || '';
+  let masa = /^[0-9A-Za-z-]{1,8}$/.test(masaHam) ? masaHam : '';
+  const masaRozet = $('#masa');
+  const masaGoster = () => { masaRozet.hidden = !masa; masaRozet.textContent = 'Masa ' + masa; $('#sepet-masa').value = masa; };
+  masaGoster();
+
+  // ---------- giriş hareketi ----------
+  const gozlem = 'IntersectionObserver' in window ? new IntersectionObserver((girdiler) => {
+    for (const g of girdiler) if (g.isIntersecting) { g.target.classList.add('gorundu'); gozlem.unobserve(g.target); }
+  }, { rootMargin: '0px 0px -8% 0px' }) : null;
+  $$('.gir').forEach((el) => gozlem ? gozlem.observe(el) : el.classList.add('gorundu'));
+
+  // ---------- kategori şeridi: görünen bölüm ----------
+  const baglar = new Map($$('.serit a').map((a) => [a.getAttribute('href').slice(1), a]));
+  // Etkin bölüm: üstü görünür alanın ilk üçte birini geçmiş son bölüm. Kaydırmada kare başına en çok bir ölçüm.
+  const bolumler = $$('.bolum'), seritOl = $('.serit ol');
+  let etkin = '', bekliyor = false;
+  const etkinBul = () => {
+    bekliyor = false;
+    const sinir = innerHeight / 3;
+    let id = bolumler[0]?.id;
+    for (const b of bolumler) if (b.getBoundingClientRect().top <= sinir) id = b.id;
+    if (id === etkin) return;
+    etkin = id;
+    baglar.forEach((a, k) => a.setAttribute('aria-current', String(k === id)));
+    const a = baglar.get(id);
+    if (a && seritOl) seritOl.scrollTo({ left: a.offsetLeft - (seritOl.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+  };
+  addEventListener('scroll', () => { if (!bekliyor) { bekliyor = true; requestAnimationFrame(etkinBul); } }, { passive: true });
+  etkinBul();
+
+  // ---------- sepet ----------
+  const SAKLA = 'qr3d-sepet:' + isletme.ad;
+  let sepet = {};
+  try { sepet = JSON.parse(sessionStorage.getItem(SAKLA)) || {}; } catch { sepet = {}; }
+  for (const id of Object.keys(sepet)) if (!yemekler[id] || !(sepet[id] > 0)) delete sepet[id];
+
+  const sepetCiz = () => {
+    try { sessionStorage.setItem(SAKLA, JSON.stringify(sepet)); } catch { /* gizli sekme: yalnız bellekte */ }
+    const adet = Object.values(sepet).reduce((s, n) => s + n, 0);
+    const toplam = Object.entries(sepet).reduce((s, [id, n]) => s + yemekler[id].fiyat * n, 0);
+    const d = $('#sepet-ac');
+    if (d) { d.disabled = adet === 0; $('#sepet-sayac').textContent = adet; d.setAttribute('aria-label', `Siparişim: ${adet} ürün, ${tl(toplam)}`); }
+    $$('[data-ekle]').forEach((b) => { const n = sepet[b.dataset.ekle] || 0; b.dataset.adet = n; b.setAttribute('aria-label', `${yemekler[b.dataset.ekle].ad} ekle${n ? ` (sepette ${n})` : ''}`); });
+    const liste = $('#sepet-liste');
+    liste.replaceChildren(...Object.entries(sepet).map(([id, n]) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<div><b></b><div class="not" style="text-align:left"></div></div>
+        <div class="adet"><button type="button" data-azalt aria-label="Bir azalt">−</button><output aria-live="polite"></output><button type="button" data-arttir aria-label="Bir arttır">+</button></div>`;
+      $('b', li).textContent = yemekler[id].ad;
+      $('.not', li).textContent = tl(yemekler[id].fiyat * n);
+      $('output', li).textContent = n;
+      $('[data-azalt]', li).onclick = () => { sepet[id]--; if (sepet[id] <= 0) delete sepet[id]; sepetCiz(); if (!Object.keys(sepet).length) $('#sepet').close(); };
+      $('[data-arttir]', li).onclick = () => { sepet[id]++; sepetCiz(); };
+      return li;
+    }));
+    $('#sepet-toplam').textContent = tl(toplam);
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ekle]');
+    if (!b) return;
+    sepet[b.dataset.ekle] = (sepet[b.dataset.ekle] || 0) + 1;
+    sepetCiz();
+  });
+  $('#sepet-ac')?.addEventListener('click', () => $('#sepet').showModal());
+
+  const wa = (metin) => `https://wa.me/${isletme.whatsapp}?text=${encodeURIComponent(metin)}`;
+  $('#sepet-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    masa = $('#sepet-masa').value.trim().slice(0, 8);
+    masaGoster();
+    const satirlar = Object.entries(sepet).map(([id, n]) => `${n}× ${yemekler[id].ad} — ${tl(yemekler[id].fiyat * n)}`);
+    const toplam = Object.entries(sepet).reduce((s, [id, n]) => s + yemekler[id].fiyat * n, 0);
+    const not = $('#sepet-not').value.trim().slice(0, 300);
+    const metin = [`${isletme.ad} — Masa ${masa || '?'} sipariş`, ...satirlar, `Toplam: ${tl(toplam)}`, not && `Not: ${not}`].filter(Boolean).join('\n');
+    window.open(wa(metin), '_blank', 'noopener');
+  });
+
+  const garsonCagir = () => window.open(wa(`${isletme.ad} — Masa ${masa}: garson çağrısı`), '_blank', 'noopener');
+  $('#garson')?.addEventListener('click', () => { if (masa) garsonCagir(); else $('#masa-pen').showModal(); });
+  $('#masa-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    masa = $('#masa-gir').value.trim().slice(0, 8);
+    if (!masa) return;
+    masaGoster();
+    $('#masa-pen').close();
+    garsonCagir();
+  });
+  $$('dialog [data-kapat]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
+  $$('dialog').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
+
+  // ---------- 3D / AR ----------
+  let mvYukleme = null;
+  const mvYukle = () => mvYukleme ??= new Promise((ok, hata) => {
+    const s = document.createElement('script');
+    s.type = 'module'; s.src = 'vendor/model-viewer.min.js';
+    s.onerror = () => { mvYukleme = null; hata(new Error('model-viewer yüklenemedi')); };
+    document.head.append(s);
+    customElements.whenDefined('model-viewer').then(ok);
+  });
+  // Dokunmaya başlarken indirmeyi başlat: tık gelene kadar kazanç
+  document.addEventListener('pointerdown', (e) => { if (e.target.closest('[data-3d]')) mvYukle().catch(() => {}); }, { passive: true });
+
+  const pen = $('#izle'), sahne = $('#sahne'), yuk = $('#yukleme'), arDug = $('#ar'), arNot = $('#ar-not');
+  let mv = null, sonModel = '';
+  const olcuMetin = (o) => {
+    if (!o) return '';
+    const v = (n) => n.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+    const yuvarlak = Math.abs(o.en - o.derinlik) / Math.max(o.en, o.derinlik) < 0.06;
+    return yuvarlak ? `⌀ ${v(Math.max(o.en, o.derinlik))} cm · yükseklik ${v(o.yukseklik)} cm`
+      : `${v(o.en)} × ${v(o.derinlik)} cm · yükseklik ${v(o.yukseklik)} cm`;
+  };
+
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-3d]');
+    if (!b) return;
+    const y = yemekler[b.dataset['3d']];
+    $('#izle-ad').textContent = y.ad;
+    $('#izle-olcu').textContent = 'Gerçek boyut: ' + olcuMetin(y.olcu);
+    arDug.hidden = true; arNot.hidden = true; yuk.hidden = false; yuk.style.setProperty('--yuzde', 0);
+    pen.showModal();
+    try { await mvYukle(); } catch {
+      yuk.hidden = true; arNot.hidden = false; arNot.textContent = '3D görüntüleyici yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.'; return;
+    }
+    if (!mv) {
+      mv = document.createElement('model-viewer');
+      // ar-scale="fixed": model hep %100, yani yemeğin gerçek boyu. Sıkıştırılamaz, büyütülemez.
+      for (const [k, v] of Object.entries({ ar: '', 'ar-modes': 'webxr scene-viewer quick-look', 'ar-scale': 'fixed', 'ar-placement': 'floor',
+        'camera-controls': '', 'touch-action': 'pan-y', 'shadow-intensity': '1', 'environment-image': 'neutral', exposure: '1.05',
+        'camera-orbit': '30deg 62deg auto', 'interaction-prompt': 'none', loading: 'eager' })) mv.setAttribute(k, v);
+      mv.addEventListener('progress', (ev) => yuk.style.setProperty('--yuzde', ev.detail.totalProgress));
+      mv.addEventListener('load', () => {
+        yuk.hidden = true;
+        arDug.hidden = !mv.canActivateAR;
+        arNot.hidden = mv.canActivateAR;
+        arNot.textContent = 'Masanızda gerçek boyutta görmek için menüyü telefonunuzdan açın.';
+      });
+      mv.addEventListener('error', () => { yuk.hidden = true; arNot.hidden = false; arNot.textContent = 'Model açılamadı. Lütfen tekrar deneyin.'; });
+      mv.addEventListener('ar-status', (ev) => {
+        if (ev.detail.status === 'failed') { arNot.hidden = false; arNot.textContent = 'Bu cihazda AR açılamadı. 3D görünümü kullanabilirsiniz.'; }
+      });
+      sahne.prepend(mv);
+    }
+    mv.alt = `${y.ad}, 3D model`;
+    if (sonModel === y.model && mv.loaded) { yuk.hidden = true; arDug.hidden = !mv.canActivateAR; arNot.hidden = mv.canActivateAR; }
+    else { sonModel = y.model; mv.src = y.model; }
+  });
+  arDug.addEventListener('click', () => mv?.activateAR());
+  pen.addEventListener('close', () => { if (mv) mv.cameraOrbit = '30deg 62deg auto'; });
+
+  sepetCiz();
+})();
+</script>
+<script src="../../ornek.js"></script></body></html>

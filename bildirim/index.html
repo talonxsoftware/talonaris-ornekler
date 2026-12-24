@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07080B">
+<title>Bildirim örneği · Talonaris</title>
+<link rel="icon" href="../simge-192.png">
+<link rel="stylesheet" href="../vitrin.css">
+<link rel="stylesheet" href="../cubuk.css">
+</head>
+<body class="ic">
+<div class="cubuk"><a href="../" aria-label="Örneklere dön">‹ Örnekler</a></div>
+<main>
+  <h1>Talep gelir gelmez haberiniz olur.</h1>
+  <p>Formu müşteriniz gibi gönderin, telefonunuza düşecek mesaj altta görünür. Bu örnek kimseye mesaj göndermez.</p>
+  <section aria-labelledby="f">
+    <h2 id="f">Sitenizdeki form</h2>
+    <form id="form">
+      <label>Ad <input name="ad" required maxlength="100" value="Elif Aydın" autocomplete="off"></label>
+      <label>Telefon <input name="telefon" type="tel" maxlength="30" value="0500 000 00 00" autocomplete="off"></label>
+      <label>Konu <select name="konu"><option>Toplu sipariş</option><option>Doğum günü pastası</option><option>Diğer</option></select></label>
+      <label>Mesaj <textarea name="mesaj" rows="3" required maxlength="3000">Cuma günü 30 kişilik kahvaltı için fiyat alabilir miyim?</textarea></label>
+      <button>Gönder</button>
+    </form>
+  </section>
+  <section aria-labelledby="t">
+    <h2 id="t">Telefonunuza düşen mesaj</h2>
+    <div id="gelen" class="mesajlar" aria-live="polite"><p class="bos">Formu gönderince burada görünür.</p></div>
+  </section>
+  <section aria-labelledby="o" id="ozet-b" hidden>
+    <h2 id="o">Akşam 20.00'de gelen özet</h2>
+    <div id="ozet" class="mesajlar"></div>
+  </section>
+</main>
+<script type="application/json" id="akis">{"ad":"Kırk Kat sipariş formu","kaynak":{"tur":"form","kokenler":["https://ornek-firin.com","https://www.ornek-firin.com"],"alanlar":[{"ad":"ad","etiket":"Ad","zorunlu":true,"enCok":100},{"ad":"telefon","etiket":"Telefon","enCok":30},{"ad":"konu","etiket":"Konu","enCok":100},{"ad":"tarih","etiket":"Tarih","enCok":40},{"ad":"mesaj","etiket":"Mesaj","zorunlu":true,"enCok":3000},{"ad":"sayfa","etiket":"Sayfa","enCok":200}]},"kurallar":[{"ad":"Toplu sipariş","eger":[{"alan":"konu","islem":"icerir","deger":"toplu sipariş"}],"hedef":["telegram:-1001234567","eposta:satis@ornek-firin.com"],"konu":"TOPLU SİPARİŞ: {ad}"}],"varsayilan":{"hedef":["telegram:-1001234567"],"konu":"Site formu: {ad}"},"ozet":{"saat":"20:00","hedef":["telegram:-1001234567"]},"saklamaGun":180}</script>
+<script type="module" src="bildirim.js"></script>
+</body>
+</html>

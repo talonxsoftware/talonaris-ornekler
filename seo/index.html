@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07080B">
+<title>SEO raporu örneği · Talonaris</title>
+<link rel="icon" href="../simge-192.png">
+<link rel="stylesheet" href="../vitrin.css">
+<link rel="stylesheet" href="../cubuk.css">
+</head>
+<body class="ic">
+<div class="cubuk"><a href="../" aria-label="Örneklere dön">‹ Örnekler</a><span class="sag">Örnek rapor</span></div>
+<main class="rapor">
+<h1>Örnek Tesisat için SEO ve GEO denetimi</h1>
+<table><tbody><tr><td class="sol">Site</td><td class="sol">https://ornek-tesisat.com/</td></tr><tr><td class="sol">Tarama tarihi</td><td class="sol">24 Aralık 2026</td></tr><tr><td class="sol">İncelenen sayfa</td><td class="sol">6 (açılan 5)</td></tr><tr><td class="sol">Bulgu</td><td class="sol">3 acil · 5 önemli · 2 iyi olur</td></tr></tbody></table>
+<h2>Kısaca</h2>
+<p>Önce bunlar düzeltilmeli:</p>
+<ol><li><b>robots.txt arama botlarını engelliyor</b> (2). Engellenen araç siteyi okuyamaz.</li><li><b>Açılmayan sayfalar</b> (1). Ziyaretçi ve arama motoru bu adreslerde hata görüyor.</li><li><b>Aramaya kapatılmış sayfalar</b> (1). Sayfada noindex var; Google bu sayfayı göstermez.</li><li><b>Site haritası yok ya da okunamıyor</b> (3). Arama motoru yeni ve derindeki sayfaları geç bulur.</li><li><b>Açıklaması (description) olmayan sayfalar</b> (3). Sonuç satırındaki metni Google rastgele seçer.</li></ol>
+<h2>Bulgular</h2>
+<h3>Acil: robots.txt arama botlarını engelliyor (2)</h3>
+<p>Engellenen araç siteyi okuyamaz.</p>
+<p><b>Çözüm:</b> İlgili Disallow satırı kaldırılır.</p>
+<ul><li>OAI-SearchBot: ChatGPT araması</li><li>PerplexityBot: Perplexity araması</li></ul>
+<h3>Acil: Açılmayan sayfalar (1)</h3>
+<p>Ziyaretçi ve arama motoru bu adreslerde hata görüyor.</p>
+<p><b>Çözüm:</b> Sayfa geri getirilir ya da en yakın sayfaya kalıcı yönlendirme (301) konur.</p>
+<ul><li>/kampanya (404)</li></ul>
+<h3>Acil: Aramaya kapatılmış sayfalar (1)</h3>
+<p>Sayfada noindex var; Google bu sayfayı göstermez.</p>
+<p><b>Çözüm:</b> Bilerek konmadıysa etiket kaldırılır.</p>
+<ul><li>/iletisim</li></ul>
+<h3>Önemli: Site haritası yok ya da okunamıyor (3)</h3>
+<p>Arama motoru yeni ve derindeki sayfaları geç bulur.</p>
+<p><b>Çözüm:</b> sitemap.xml üretilir, robots.txt'te bildirilir, Search Console ve Bing'e verilir.</p>
+<ul><li>/sitemap.xml → 404</li><li>/sitemap_index.xml → 404</li><li>/wp-sitemap.xml → 404</li></ul>
+<h3>Önemli: Açıklaması (description) olmayan sayfalar (3)</h3>
+<p>Sonuç satırındaki metni Google rastgele seçer.</p>
+<p><b>Çözüm:</b> Yaklaşık 155 karakterlik, sayfaya özel açıklama yazılır.</p>
+<ul><li>/</li><li>/hakkimizda</li><li>/hizmetler</li></ul>
+<h3>Önemli: Aynı başlığı taşıyan sayfalar (1)</h3>
+<p>Google hangi sayfayı göstereceğine karar veremez.</p>
+<p><b>Çözüm:</b> Her sayfaya kendi konusunu anlatan metin yazılır.</p>
+<ul><li>&quot;Ana Sayfa&quot; (2 sayfa)</li></ul>
+<h3>Önemli: Ana başlığı (H1) olmayan sayfalar (1)</h3>
+<p>Sayfanın konusu okunurken anlaşılmaz.</p>
+<p><b>Çözüm:</b> Her sayfaya konusunu söyleyen tek H1 konur.</p>
+<ul><li>/hakkimizda</li></ul>
+<h3>Önemli: Sitede yapısal veri yok (1)</h3>
+<p>İşletme adı, adresi ve hizmeti makinenin okuyacağı biçimde yazmıyor.</p>
+<p><b>Çözüm:</b> İşletme türüne uygun schema.org bilgisi eklenir.</p>
+<ul><li>hiçbir sayfada bulunamadı</li></ul>
+<h3>İyi olur: Paylaşım görseli (og:image) yok (4)</h3>
+<p>WhatsApp ve sosyal medyada bağlantı görselsiz çıkar.</p>
+<p><b>Çözüm:</b> 1200×630 görsel eklenir.</p>
+<ul><li>/</li><li>/hakkimizda</li><li>/hizmetler</li><li>/su-kacagi</li></ul>
+<h3>İyi olur: Açıklaması olmayan görseller (2)</h3>
+<p>Görme engelli ziyaretçi ve görsel araması görseli anlayamaz.</p>
+<p><b>Çözüm:</b> Anlamlı alt metin yazılır; süs görselinde boş alt bırakılır.</p>
+<ul><li>/ (3 görsel)</li><li>/hizmetler (1 görsel)</li></ul>
+<h2>Yapay zeka araçları siteyi açabiliyor mu?</h2>
+<table class="cok"><thead><tr><th class="sol">Bot</th><th class="sol">Ne için</th><th class="sol">robots.txt</th><th class="sol">Sunucu yanıtı</th></tr></thead><tbody><tr><td data-ad="Bot" class="sol">Googlebot</td><td data-ad="Ne için" class="sol">Google araması ve Gemini yanıtları</td><td data-ad="robots.txt" class="sol">izinli</td><td data-ad="Sunucu yanıtı" class="sol">açıldı</td></tr><tr><td data-ad="Bot" class="sol">bingbot</td><td data-ad="Ne için" class="sol">Bing araması ve Copilot yanıtları</td><td data-ad="robots.txt" class="sol">izinli</td><td data-ad="Sunucu yanıtı" class="sol">açıldı</td></tr><tr><td data-ad="Bot" class="sol">OAI-SearchBot</td><td data-ad="Ne için" class="sol">ChatGPT araması</td><td data-ad="robots.txt" class="sol">engelli</td><td data-ad="Sunucu yanıtı" class="sol">açıldı</td></tr><tr><td data-ad="Bot" class="sol">ChatGPT-User</td><td data-ad="Ne için" class="sol">ChatGPT'de kullanıcı sayfa açtırınca</td><td data-ad="robots.txt" class="sol">izinli</td><td data-ad="Sunucu yanıtı" class="sol">açıldı</td></tr><tr><td data-ad="Bot" class="sol">Claude-SearchBot</td><td data-ad="Ne için" class="sol">Claude araması</td><td data-ad="robots.txt" class="sol">izinli</td><td data-ad="Sunucu yanıtı" class="sol">açıldı</td></tr><tr><td data-ad="Bot" class="sol">Claude-User</td><td data-ad="Ne için" class="sol">Claude'da kullanıcı sayfa açtırınca</td><td data-ad="robots.txt" class="sol">izinli</td><td data-ad="Sunucu yanıtı" class="sol">açıldı</td></tr><tr><td data-ad="Bot" class="sol">PerplexityBot</td><td data-ad="Ne için" class="sol">Perplexity araması</td><td data-ad="robots.txt" class="sol">engelli</td><td data-ad="Sunucu yanıtı" class="sol">açıldı</td></tr><tr><td data-ad="Bot" class="sol">GPTBot</td><td data-ad="Ne için" class="sol">OpenAI model eğitimi</td><td data-ad="robots.txt" class="sol">izinli</td><td data-ad="Sunucu yanıtı" class="sol">açıldı</td></tr><tr><td data-ad="Bot" class="sol">ClaudeBot</td><td data-ad="Ne için" class="sol">Anthropic model eğitimi</td><td data-ad="robots.txt" class="sol">izinli</td><td data-ad="Sunucu yanıtı" class="sol">açıldı</td></tr></tbody></table>
+<p>Sunucu yanıtını botun adıyla kendi bağlantımızdan sorduk. Bazı güvenlik duvarları sahte Googlebot'u bilerek reddeder; kesin sonuç Search Console'dadır. Eğitim botlarına (GPTBot, ClaudeBot) izin vermek işletmenin kararıdır, aramada görünmeyi etkilemez.</p>
+<h2>Yapılacaklar sırası</h2>
+<h3>Bu hafta</h3>
+<ul class="kutu"><li class="">robots.txt arama botlarını engelliyor: İlgili Disallow satırı kaldırılır.</li><li class="">Açılmayan sayfalar: Sayfa geri getirilir ya da en yakın sayfaya kalıcı yönlendirme (301) konur.</li><li class="">Aramaya kapatılmış sayfalar: Bilerek konmadıysa etiket kaldırılır.</li></ul>
+<h3>Bu ay</h3>
+<ul class="kutu"><li class="">Site haritası yok ya da okunamıyor: sitemap.xml üretilir, robots.txt'te bildirilir, Search Console ve Bing'e verilir.</li><li class="">Açıklaması (description) olmayan sayfalar: Yaklaşık 155 karakterlik, sayfaya özel açıklama yazılır.</li><li class="">Aynı başlığı taşıyan sayfalar: Her sayfaya kendi konusunu anlatan metin yazılır.</li><li class="">Ana başlığı (H1) olmayan sayfalar: Her sayfaya konusunu söyleyen tek H1 konur.</li><li class="">Sitede yapısal veri yok: İşletme türüne uygun schema.org bilgisi eklenir.</li></ul>
+<h3>Sonra</h3>
+<ul class="kutu"><li class="">Paylaşım görseli (og:image) yok: 1200×630 görsel eklenir.</li><li class="">Açıklaması olmayan görseller: Anlamlı alt metin yazılır; süs görselinde boş alt bırakılır.</li></ul>
+<h2>Nasıl baktık</h2>
+<p>Sayfaları, JavaScript çalıştırmayan bir botun gördüğü haliyle okuduk; saniyede en çok bir istek gönderdik. Yalnız herkese açık sayfalara baktık. Aramada sıralama ve yapay zekanın işletmeyi önermesi garanti edilemez; raporda ölçtüğümüz yazıyor.</p>
+<p><b>Bakmadıklarımız:</b> Yapay zeka yanıtlarında görünürlük bu raporda ölçülmedi. Telefonda açılış hızı (LCP, INP, CLS) bu raporda ölçülmedi.</p>
+</main>
+</body>
+</html>
