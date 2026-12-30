@@ -79,10 +79,10 @@ details{background:var(--yuz);border:1px solid var(--cizgi);border-radius:10px;m
 .takvim-ust{grid-template-columns:auto 1fr;align-items:center}.araclar{justify-content:flex-end}
 .izgara{grid-template-columns:52px repeat(var(--kisi),minmax(170px,1fr));gap:0;background:var(--yuz);border:1px solid var(--cizgi);border-radius:10px;overflow-x:auto}
 .saatler{display:block;position:sticky;left:0;z-index:2;background:var(--yuz)}
-.izgara .satirlar{display:grid;gap:0;grid-template-rows:repeat(var(--satir),8px);position:relative}
+.izgara .satirlar{display:grid;gap:0;grid-template-rows:repeat(var(--satir),var(--sira));position:relative}
 .saatler span{font-size:.75rem;color:var(--alt);text-align:right;padding-right:8px;font-variant-numeric:tabular-nums;border-top:1px solid var(--cizgi)}
 .kisi{border-left:1px solid var(--cizgi);position:relative}.kisi-ad{height:44px;margin:0;padding:0 12px;display:flex;align-items:center;font-size:.9375rem}
-.kisi .satirlar{background:repeating-linear-gradient(var(--cizgi) 0 1px,transparent 1px 96px) #ebebe7}
+.kisi .satirlar{background:repeating-linear-gradient(var(--cizgi) 0 1px,transparent 1px calc(12*var(--sira))) #ebebe7}
 .satirlar .bos{padding:0}.satirlar .b{background:var(--yuz);border-radius:0;padding:4px 13px;align-items:flex-start}.satirlar .ince .b{align-items:center;padding-block:0}
 .satirlar li{grid-column:1;padding:1px 3px;min-height:0;min-width:0}.satirlar .r,.satirlar .b,.satirlar .kap{min-height:0}.satirlar .randevu{z-index:1}
 .ince .r,.ince .b,.ince .kap{padding-block:0;align-content:center;flex-wrap:nowrap;white-space:nowrap}

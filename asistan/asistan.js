@@ -18,7 +18,7 @@
     [/vegan/, 'Vegan seçeneklerimiz: ekşi mayalı ekmek (140 TL) ve zeytinli açma (70 TL).'],
     [/pasta|doğum günü/, "Doğum günü pastası için en az 2 gün önce WhatsApp'tan sipariş vermeniz gerekiyor. 6 kişilik 1.200 TL, 10 kişilik 1.800 TL. Siparişte yarısı peşin alınıyor."],
     [/teslimat|paket servis|\beve\b|gönder|getir/, 'Muratpaşa içine teslimat 80 TL; 1.500 TL üstü siparişte ücretsiz. Başka ilçeye teslimat yapmıyoruz.'],
-    [/otopark|park yeri|araba/, 'Dükkânın önünde otopark yok. En yakın otopark 150 metre ilerideki belediye otoparkı.'],
+    [/otopark|park yeri|araba/, 'Dükkanın önünde otopark yok. En yakın otopark 150 metre ilerideki belediye otoparkı.'],
     [/köpek|kedi|evcil|hayvan/, 'Evcil hayvanınızla bahçe bölümüne girebilirsiniz.'],
     [/masa|rezerv|yer ayır/, 'Masa ayırtma 6 kişi ve üstü için, telefonla yapılıyor.', true],
     [/kart|nakit|ödeme|multinet|pluxee/, 'Nakit, kredi kartı ve yemek kartı (Multinet ve Pluxee) geçiyor.'],
@@ -35,12 +35,12 @@
   const yanitla = (soru) => {
     const s = soru.toLocaleLowerCase('tr');
     const y = YANIT.find(([k]) => k.test(s));
-    return y ? { yanit: y[1], iletisim: y[2] ? ILETISIM : null } : { yanit: 'Bu konuda bilgim yok, yanlış bir şey söylemek istemem. İşletmeye doğrudan sorabilirsiniz.', iletisim: ILETISIM };
+    return y ? { yanit: y[1], sonuc: y[2] ? 'ilet' : 'yanit' } : { yanit: 'Bu konuda bilgim yok, yanlış bir şey söylemek istemem. İşletmeye doğrudan sorabilirsiniz.', sonuc: 'ilet' };
   };
   const json = (v) => new Response(JSON.stringify(v), { status: 200, headers: { 'Content-Type': 'application/json' } });
   const ag = window.fetch;
   window.fetch = async (u, k) => {
-    const adres = String(u);
+    const adres = String(u).split('?')[0];                    // kutu ayarı dil ile ister: ayar?dil=tr
     if (adres === new URL('ayar', taban).href) return json(AYAR);
     if (adres === new URL('sor', taban).href) {
       await new Promise((r) => setTimeout(r, 700));

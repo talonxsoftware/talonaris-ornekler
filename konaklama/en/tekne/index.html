@@ -31,7 +31,7 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
 body { margin: 0; background: var(--zemin); color: var(--metin); font: 400 17px/1.6 var(--f-govde); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 img { max-width: 100%; height: auto; display: block; }   /* height:auto şart: yoksa width/height özniteliği aspect-ratio'yu ezer, kart görseli 1400 px boy olur */
 a { color: inherit; text-underline-offset: 3px; }
-h1, h2, h3 { font-family: var(--f-baslik); font-weight: 400; line-height: 1.05; margin: 0; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--f-baslik); font-weight: 400; line-height: 1.05; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
 p { margin: 0 0 1em; text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--vurgu); outline-offset: 3px; border-radius: 4px; }
 .gizli { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -50,19 +50,21 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .ust { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 20px; padding: 14px var(--kenar); background: var(--zemin); border-bottom: 1px solid transparent; transition: border-color .3s; }
 .ust.kaydi { border-bottom-color: var(--cizgi); }
 .logo { font: 400 26px/1 var(--f-baslik); text-decoration: none; margin: 0; letter-spacing: -.01em; white-space: nowrap; }
-a.logo { display: inline-flex; align-items: center; min-height: 44px; }
+a.logo { display: inline-flex; align-items: center; min-height: 44px; flex: none; max-width: 40vw; }
+a.logo span { overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
 .logo img { height: 36px; width: auto; }
 .nav { margin-left: auto; }
-.nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; list-style: none; margin: 0; padding: 0; }
 .nav a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; text-decoration: none; font-size: 15px; border-radius: var(--r-d); color: var(--soluk); transition: color .2s; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--metin); }
 .nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
 .nav .dil { font-weight: 600; color: var(--metin); }
-.ust-cta { min-height: 44px; padding: 0 18px; font-size: 14px; }
-.menu-ac { display: none; width: 44px; height: 44px; border: 1px solid var(--cizgi); background: transparent; color: var(--metin); border-radius: var(--r-d); cursor: pointer; place-items: center; }
+.ust-cta { min-height: 44px; padding: 0 18px; font-size: 14px; flex: none; }
+.menu-ac { display: none; flex: none; width: 44px; height: 44px; border: 1px solid var(--cizgi); background: transparent; color: var(--metin); border-radius: var(--r-d); cursor: pointer; place-items: center; }
 .menu-ac svg { width: 20px; height: 20px; }
 @media (max-width: 860px) {
   .menu-ac { display: grid; }
+  a.logo { flex: 0 1 auto; min-width: 0; max-width: none; }
   .ust-cta { margin-left: auto; }
   .ust-cta span { display: none; }
   .ust-cta { width: 44px; padding: 0; }
@@ -209,19 +211,20 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
 .form label { display: grid; gap: 6px; font-size: 14px; color: var(--soluk); }
 .form input:not([type="checkbox"]), .form textarea, .form select { width: 100%; min-height: 48px; padding: 12px 14px; border-radius: calc(var(--r) * .6); border: 1px solid var(--cizgi); background: var(--zemin); color: var(--metin); font: 16px/1.4 var(--f-govde); }
 .form textarea { resize: vertical; }
-.form [aria-invalid="true"] { border-color: #b3261e; }
+.form { --hata: color-mix(in srgb, #b3261e 55%, var(--metin)); }
+.form [aria-invalid="true"] { border-color: var(--hata); }
 .form .onay { grid-template-columns: 24px 1fr; align-items: start; gap: 10px; font-size: 13px; }
 .form .onay input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--vurgu); }
 .form .d { width: 100%; margin-top: 4px; }
 .form-durum { margin: 0; font-size: 14px; min-height: 1.2em; }
-.form-durum[data-tur="hata"] { color: #b3261e; }
+.form-durum[data-tur="hata"] { color: var(--hata); }
 
 /* ---------- alt ---------- */
 .alt { border-top: 1px solid var(--cizgi); padding: clamp(40px, 6vw, 72px) var(--kenar) 24px; }
 .alt-izgara { max-width: var(--genis); margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
 @media (max-width: 760px) { .alt-izgara { grid-template-columns: 1fr; } }
 .alt p { color: var(--soluk); font-size: 15px; margin-bottom: 6px; }
-.alt .logo { font-size: 30px; color: var(--metin); margin-bottom: 12px; }
+.alt .logo { white-space: normal; font-size: 30px; color: var(--metin); margin-bottom: 12px; }
 .alt-baslik { font: 600 12px var(--f-govde) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--metin) !important; margin-bottom: 12px !important; }
 .alt .saatler div { grid-template-columns: 1fr auto; padding: 4px 0; border: 0; font-size: 15px; }
 .alt-cizgi { max-width: var(--genis); margin: 40px auto 0; padding-top: 20px; border-top: 1px solid var(--cizgi); display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: var(--soluk); }
@@ -275,10 +278,10 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
     </div>
     <div class="k-gorsel"><img class="" src="../../varlik/tekne-koy.webp" alt="Our boat in a cove" width="1400" height="788" loading="eager" decoding="async" fetchpriority="high"></div></section>
 <section class="bolum"><div class="b-bas gir" style="--s:4"><h2 class="b-baslik">Tours</h2></div>
-    <div class="liste-gruplar"><div class="liste-grup gir" style="--s:5"><h3 class="l-grup">Private (the boat is yours)</h3><ul class="liste"><li><div class="l-ust"><span class="l-ad">Half day · 4 hours</span><span class="l-cizgi" aria-hidden="true"></span><span class="l-fiyat">9.500 TL</span></div>
-      <p>Past the Düden falls, one cove</p></li><li><div class="l-ust"><span class="l-ad">Full day · 7 hours</span><span class="l-cizgi" aria-hidden="true"></span><span class="l-fiyat">15.000 TL</span></div>
-      <p>Three coves, lunch on board</p></li></ul></div><div class="liste-grup gir" style="--s:0"><h3 class="l-grup">Shared (per person)</h3><ul class="liste"><li><div class="l-ust"><span class="l-ad">Sunset · 2 hours</span><span class="l-cizgi" aria-hidden="true"></span><span class="l-fiyat">1.200 TL</span></div>
-      <p>Tuesdays and Fridays, 6.30 pm</p></li><li><div class="l-ust"><span class="l-ad">Coves day · 6 hours</span><span class="l-cizgi" aria-hidden="true"></span><span class="l-fiyat">2.200 TL</span></div>
+    <div class="liste-gruplar"><div class="liste-grup gir" style="--s:5"><h3 class="l-grup">Private (the boat is yours)</h3><ul class="liste"><li><div class="l-ust"><span class="l-ad">Half day · 4 hours</span><span class="l-cizgi" aria-hidden="true"></span><span class="l-fiyat">9,500 TL</span></div>
+      <p>Past the Düden falls, one cove</p></li><li><div class="l-ust"><span class="l-ad">Full day · 7 hours</span><span class="l-cizgi" aria-hidden="true"></span><span class="l-fiyat">15,000 TL</span></div>
+      <p>Three coves, lunch on board</p></li></ul></div><div class="liste-grup gir" style="--s:0"><h3 class="l-grup">Shared (per person)</h3><ul class="liste"><li><div class="l-ust"><span class="l-ad">Sunset · 2 hours</span><span class="l-cizgi" aria-hidden="true"></span><span class="l-fiyat">1,200 TL</span></div>
+      <p>Tuesdays and Fridays, 6.30 pm</p></li><li><div class="l-ust"><span class="l-ad">Coves day · 6 hours</span><span class="l-cizgi" aria-hidden="true"></span><span class="l-fiyat">2,200 TL</span></div>
       <p>Wednesdays and Saturdays, 10 am</p></li></ul></div></div>
     <p class="b-not">15% off for hotel guests. If the weather is bad we reschedule free of charge.</p></section>
 <section class="bolum"><div class="b-bas gir" style="--s:1"><h2 class="b-baslik">How it works</h2></div><ol class="adimlar"><li class=" gir" style="--s:2"><span class="a-no">01</span><h3>Message us</h3><p>Send the date and number of guests on WhatsApp.</p></li><li class=" gir" style="--s:3"><span class="a-no">02</span><h3>Confirm</h3><p>A 30% deposit holds your spot.</p></li><li class=" gir" style="--s:4"><span class="a-no">03</span><h3>Meet at the harbour</h3><p>Two minutes from the hotel; the skipper meets you on the pier.</p></li></ol></section></main><footer class="alt"><div class="alt-izgara"><div><p class="logo">Lodos Butik Otel</p><p>Nine rooms and a boat in Kaleiçi</p>
@@ -333,11 +336,12 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
       let ilkHata = null;
       for (const el of form.elements) {
         if (!el.name || el.name === 'web') continue;
-        const gecerli = el.checkValidity() && (el.type === 'checkbox' || !el.required || el.value.trim());
+        if (el.type !== 'checkbox' && el.value !== el.value.trim()) el.value = el.value.trim(); // yalnız boşluk: nedeni tarayıcı söyler
+        const gecerli = el.checkValidity();
         el.setAttribute('aria-invalid', String(!gecerli));
         if (!gecerli && !ilkHata) ilkHata = el;
       }
-      if (ilkHata) { ilkHata.focus(); return; }
+      if (ilkHata) { ilkHata.focus(); yaz(ilkHata.validationMessage || '', 'hata'); return; }
       const v = Object.fromEntries(new FormData(form));
       if (v.web) return; // bal kabı dolu: bot
       const dugme = $('button[type=submit]', form);
@@ -347,13 +351,14 @@ a.logo { display: inline-flex; align-items: center; min-height: 44px; }
         const tr = A.dil === 'tr';
         const ust = [`${A.isletme} — ${tr ? 'web sitesinden' : 'from the website'}`, `${tr ? 'Ad' : 'Name'}: ${v.ad}`, `${tr ? 'Telefon' : 'Phone'}: ${v.telefon}`,
           v.konu && `${tr ? 'Konu' : 'Subject'}: ${v.konu}`, v.tarih && `${tr ? 'Tarih' : 'Date'}: ${v.tarih}`].filter(Boolean);
-        window.open(`https://wa.me/${A.whatsapp}?text=${encodeURIComponent(ust.join('\n') + '\n\n' + v.mesaj.trim())}`, '_blank', 'noopener');
+        const adres = `https://wa.me/${A.whatsapp}?text=${encodeURIComponent(ust.join('\n') + '\n\n' + v.mesaj.trim())}`, pencere = window.open(adres, '_blank');
+        if (pencere) pencere.opener = null; else location.href = adres; // yeni pencere engellendi: aynı sekmede aç
         yaz(A.metin.waAcildi);
         return;
       }
       dugme.disabled = true; yaz('…');
       try {
-        const yanit = await fetch(form.dataset.uc, { method: 'POST', headers: { 'content-type': 'application/json' },
+        const yanit = await fetch(form.dataset.uc, { method: 'POST', signal: AbortSignal.timeout?.(20000), headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ ad: v.ad, telefon: v.telefon, konu: v.konu || '', tarih: v.tarih || '', mesaj: v.mesaj, sayfa: location.pathname, web: v.web || '' }) });
         const veri = await yanit.json().catch(() => ({}));
         if (yanit.ok && veri.ok === true) { form.reset(); yaz(A.metin.gonderildi); }

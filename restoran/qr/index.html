@@ -35,12 +35,13 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
 body {
   margin: 0; background: var(--kagit); color: var(--murekkep);
   font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased;
-  /* kâğıt dokusu: tek, durağan, önceden hazırlanmış gürültü */
+  /* kağıt dokusu: tek, durağan, önceden hazırlanmış gürültü */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   padding-bottom: 96px;
 }
 button, input, textarea { font: inherit; color: inherit; }
 a { color: inherit; }
+h1, h2, h3, b { overflow-wrap: anywhere; }
 :focus-visible { outline: 2px solid var(--vurgu); outline-offset: 3px; border-radius: 6px; }
 .gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -49,7 +50,7 @@ a { color: inherit; }
 .ust-satir { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--soluk); }
 .masa { border: 1px solid var(--murekkep); color: var(--murekkep); border-radius: 999px; padding: 4px 12px; letter-spacing: .1em; font-weight: 600; }
 .masa[hidden] { display: none; }
-.ad { font: 400 clamp(64px, 21vw, 128px)/.86 var(--serif); letter-spacing: -.02em; margin: 26px 0 0; }
+.ad { font: 400 min(clamp(64px, 21vw, 128px), 200vw / var(--harf, 1), 1400px / var(--harf, 1))/.86 var(--serif); letter-spacing: -.02em; margin: 26px 0 0; }
 .ad em { display: block; font-style: italic; font-size: .36em; letter-spacing: 0; color: var(--vurgu); margin-top: 10px; line-height: 1; }
 .vaat { display: flex; gap: 12px; align-items: flex-start; margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--murekkep); font-size: 14px; color: var(--soluk); }
 .vaat svg { flex: none; width: 34px; height: 34px; color: var(--vurgu); }
@@ -99,13 +100,14 @@ main { max-width: 760px; margin: 0 auto; padding: 0 var(--kenar); }
 
 /* ---------- düz satır (noktalı çizgi) ---------- */
 .satirlar { list-style: none; margin: 0; padding: 0; }
-.satir { display: grid; grid-template-columns: 1fr auto 44px; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--cizgi); }
+.satir { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(44px, auto); align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--cizgi); }
 .satir:first-child { border-top: 0; }
 .satir-bas { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-.satir h3 { font: 400 22px/1.1 var(--serif); margin: 0; white-space: nowrap; }
+.satir h3 { font: 400 22px/1.1 var(--serif); margin: 0; }
 .satir-bas::after { content: ""; flex: 1; min-width: 16px; border-bottom: 1.5px dotted color-mix(in srgb, var(--murekkep) 45%, transparent); transform: translateY(-4px); }
 .satir > p { grid-column: 1 / -1; grid-row: 2; margin: -4px 0 0; font-size: 13px; color: var(--soluk); }
-.satir .fiyat { margin: 0; font-size: 22px; }
+.satir .fiyat { margin: 0; font-size: 22px; white-space: nowrap; }
+.tukendi { font-size: 12px; font-weight: 600; color: var(--soluk); justify-self: end; }
 .arti { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--murekkep); background: transparent; display: grid; place-items: center; cursor: pointer; padding: 0; transition: transform .15s var(--ease); }
 .arti:active { transform: scale(.92); }
 .arti svg { width: 18px; height: 18px; }
@@ -130,14 +132,16 @@ dialog[open] { animation: cik .42s var(--ease); }
 .kapat { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--cizgi); background: transparent; display: grid; place-items: center; cursor: pointer; }
 .kapat svg { width: 18px; height: 18px; }
 .sahne { position: relative; height: min(58dvh, 520px); margin: 0 var(--kenar); border-radius: 16px; background: var(--kagitKoyu); overflow: hidden; }
+.sahne-foto { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 24px; object-fit: contain; background: var(--kagitKoyu); }
+.sahne-foto[hidden] { display: none; }
 .sahne model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
-.yukleme { position: absolute; left: 16px; right: 16px; bottom: 14px; height: 3px; background: var(--cizgi); border-radius: 3px; overflow: hidden; }
+.yukleme { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 14px; height: 3px; background: var(--cizgi); border-radius: 3px; overflow: hidden; }
 .yukleme i { display: block; height: 100%; background: var(--vurgu); transform-origin: left; transform: scaleX(var(--yuzde, 0)); transition: transform .2s; }
 .yukleme[hidden] { display: none; }
 .pen-alt { padding: 14px var(--kenar) calc(18px + env(safe-area-inset-bottom)); display: grid; gap: 10px; }
 .pen-alt .d { width: 100%; min-height: 52px; font-size: 16px; }
 .not { margin: 0; font-size: 13px; color: var(--soluk); text-align: center; }
-.not[hidden], .d[hidden] { display: none; }
+.not[hidden], .d[hidden], .pen-alt[hidden] { display: none; }
 
 .sepet-liste { list-style: none; margin: 0; padding: 0 var(--kenar); max-height: 42dvh; overflow: auto; }
 .sepet-liste li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--cizgi); }
@@ -169,7 +173,7 @@ dialog[open] { animation: cik .42s var(--ease); }
 </head><body>
 <header class="ust">
   <div class="ust-satir"><span>Fırın &amp; Kahve · Antalya</span><span class="masa" id="masa" hidden></span></div>
-  <h1 class="ad">Kırk Kat<em>Fırın &amp; Kahve</em></h1>
+  <h1 class="ad" style="--harf:4">Kırk Kat<em>Fırın &amp; Kahve</em></h1>
   <p class="vaat"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 24h34M8 24l-2 11M32 24l2 11"/><ellipse cx="20" cy="18" rx="9" ry="3"/><path d="M11 18c0-5 4-9 9-9s9 4 9 9"/><path d="M20 5v-2M16 6l-1-2M24 6l1-2" stroke-linecap="round"/></svg><span><b>Yemeği sipariş etmeden masanızda görün.</b> “Masada gör”e dokunun, gerçek boyutuyla masanıza yerleşsin.</span></p>
 </header>
 <nav class="serit" aria-label="Menü bölümleri"><ol><li><a href="#firin" aria-current="false">Fırından</a></li><li><a href="#pasta" aria-current="false">Bütün Pastalar</a></li><li><a href="#kahve" aria-current="false">Kahve &amp; İçecek</a></li></ol></nav>
@@ -217,34 +221,48 @@ dialog[open] { animation: cik .42s var(--ease); }
 
 <dialog id="izle" aria-labelledby="izle-ad">
   <div class="pen-bas"><div><h2 id="izle-ad"></h2><p id="izle-olcu"></p></div><button type="button" class="kapat" data-kapat aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="sahne" id="sahne"><div class="yukleme" id="yukleme"><i></i></div></div>
+  <div class="sahne" id="sahne"><img class="sahne-foto" id="izle-foto" alt="" hidden><div class="yukleme" id="yukleme"><i></i></div></div>
   <div class="pen-alt"><button type="button" class="d d-ana" id="ar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Masaya yerleştir</button><p class="not" id="ar-not" hidden></p>
     <p class="not">Parmağınızla çevirin. Masaya yerleştirince yemek gerçek boyutunda görünür.</p></div>
 </dialog>
 <dialog id="sepet" aria-labelledby="sepet-bas">
-  <div class="pen-bas"><div><h2 id="sepet-bas">Siparişim</h2><p>WhatsApp ile işletmeye gönderilir.</p></div><button type="button" class="kapat" data-kapat aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <ul class="sepet-liste" id="sepet-liste"></ul>
+  <div class="pen-bas"><div><h2 id="sepet-bas">Siparişim</h2><p>WhatsApp açılır; orada Gönder’e basınca işletmeye ulaşır.</p></div><button type="button" class="kapat" data-kapat aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="pen-alt" id="gonderildi" tabindex="-1" hidden><p>Siparişiniz WhatsApp’a yazıldı. Orada Gönder’e bastıysanız tamam, buradan yeni sipariş verebilirsiniz.</p>
+    <button type="button" class="d" id="geri-al">Göndermedim, siparişi geri getir</button></div>
+  <div id="sepet-ic"><ul class="sepet-liste" id="sepet-liste" tabindex="-1"></ul>
   <div class="toplam" style="margin:6px var(--kenar) 0"><span>Toplam</span><span id="sepet-toplam">0 TL</span></div>
   <form class="pen-alt" id="sepet-form">
-    <label class="alan">Masa numarası<input id="sepet-masa" inputmode="numeric" maxlength="8" autocomplete="off" required></label>
+    <label class="alan">Masa numarası<input id="sepet-masa" maxlength="8" autocomplete="off" required></label>
     <label class="alan">Not (isteğe bağlı)<textarea id="sepet-not" maxlength="300"></textarea></label>
     <button class="d d-ana" type="submit">WhatsApp ile gönder</button>
-  </form>
+  </form></div>
 </dialog>
 <dialog id="masa-pen" aria-labelledby="masa-bas">
   <div class="pen-bas"><div><h2 id="masa-bas">Masa numaranız?</h2><p>Masadaki kartta yazıyor.</p></div><button type="button" class="kapat" data-kapat aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <form class="pen-alt" id="masa-form"><label class="alan">Masa numarası<input id="masa-gir" inputmode="numeric" maxlength="8" autocomplete="off" required></label>
+  <form class="pen-alt" id="masa-form"><label class="alan">Masa numarası<input id="masa-gir" maxlength="8" autocomplete="off" required></label>
     <button class="d d-ana" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 17h16M6 17v-5a6 6 0 0 1 12 0v5M12 4V3M10 20h4"/></svg>Garsonu çağır</button></form>
 </dialog>
-<script type="application/json" id="veri">{"isletme":{"ad":"Kırk Kat","whatsapp":"905000000000"},"yemekler":{"kruvasan":{"ad":"Tereyağlı Kruvasan","fiyat":95,"model":"varlik/modeller/kruvasan.glb","olcu":{"en":20,"yukseklik":6.2,"derinlik":7.6}},"havuclu-kek":{"ad":"Havuçlu Kek","fiyat":780,"model":"varlik/modeller/havuclu-kek.glb","olcu":{"en":22.5,"yukseklik":9.7,"derinlik":22.5}},"cilekli-pasta":{"ad":"Çilekli Çikolatalı Pasta","fiyat":920,"model":"varlik/modeller/cilekli-pasta.glb","olcu":{"en":24,"yukseklik":7.8,"derinlik":23.6}},"turk-kahvesi":{"ad":"Türk Kahvesi","fiyat":85},"filtre":{"ad":"Filtre Kahve","fiyat":110},"flat-white":{"ad":"Flat White","fiyat":125},"portakal":{"ad":"Taze Portakal Suyu","fiyat":120}}}</script>
+<script type="application/json" id="veri">{"surum":"402926a328","isletme":{"ad":"Kırk Kat","whatsapp":"905000000000"},"yemekler":{"kruvasan":{"ad":"Tereyağlı Kruvasan","fiyat":95,"model":"varlik/modeller/kruvasan.glb","olcu":{"en":20,"yukseklik":6.2,"derinlik":7.6}},"havuclu-kek":{"ad":"Havuçlu Kek","fiyat":780,"model":"varlik/modeller/havuclu-kek.glb","olcu":{"en":22.5,"yukseklik":9.7,"derinlik":22.5}},"cilekli-pasta":{"ad":"Çilekli Çikolatalı Pasta","fiyat":920,"model":"varlik/modeller/cilekli-pasta.glb","olcu":{"en":24,"yukseklik":7.8,"derinlik":23.6}},"turk-kahvesi":{"ad":"Türk Kahvesi","fiyat":85},"filtre":{"ad":"Filtre Kahve","fiyat":110},"flat-white":{"ad":"Flat White","fiyat":125},"portakal":{"ad":"Taze Portakal Suyu","fiyat":120}}}</script>
 <script>// QR 3D Menü — çalışma zamanı. Bağımlılık yok; model-viewer yalnız "Masada gör"e basılınca yüklenir.
 (() => {
   const VERI = JSON.parse(document.getElementById('veri').textContent);
   const { isletme, yemekler } = VERI;
   const $ = (s, k = document) => k.querySelector(s);
   const $$ = (s, k = document) => [...k.querySelectorAll(s)];
-  const tl = (n) => n.toLocaleString('tr-TR') + ' TL';
+  const tl = (n) => n.toLocaleString('tr-TR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' TL';
   document.documentElement.classList.add('js');
+
+  // ---------- eski sayfa: önbellekten gelen ya da açık kalmış sekme eski fiyatı göstermesin ----------
+  const tazele = async () => {
+    try {
+      const r = await fetch('surum.txt', { cache: 'no-store' }), yeni = r.ok ? (await r.text()).trim() : '';
+      if (!/^[0-9a-f]{10}$/.test(yeni) || yeni === VERI.surum || sessionStorage.getItem('qr3d-surum') === yeni) return;
+      sessionStorage.setItem('qr3d-surum', yeni);   // sunucu eski sayfayı vermeyi sürdürürse bir kez denenir, döngüye girmez
+      location.reload();
+    } catch { /* bağlantı yok: eldeki menü okunmaya devam eder */ }
+  };
+  tazele();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tazele(); });
 
   // ---------- masa numarası (?masa=12) ----------
   const masaHam = new URLSearchParams(location.search).get('masa') || '';
@@ -279,31 +297,48 @@ dialog[open] { animation: cik .42s var(--ease); }
   etkinBul();
 
   // ---------- sepet ----------
-  const SAKLA = 'qr3d-sepet:' + isletme.ad;
-  let sepet = {};
-  try { sepet = JSON.parse(sessionStorage.getItem(SAKLA)) || {}; } catch { sepet = {}; }
-  for (const id of Object.keys(sepet)) if (!yemekler[id] || !(sepet[id] > 0)) delete sepet[id];
+  const SAKLA = 'qr3d-sepet:' + isletme.ad, notAlani = $('#sepet-not');
+  let sepet = {}, onceki = null, oncekiNot = '';
+  try { const d = JSON.parse(sessionStorage.getItem(SAKLA)) || {}; sepet = d.sepet || {}; onceki = d.onceki || null; oncekiNot = d.oncekiNot || ''; notAlani.value = d.not || ''; } catch { /* boş sepet */ }
+  for (const s of [sepet, onceki || {}]) for (const id of Object.keys(s)) if (!yemekler[id] || yemekler[id].tukendi || !(s[id] > 0)) delete s[id];
+  if (onceki && !Object.keys(onceki).length) onceki = null;      // geri getirilecek yemek menüden kalkmış
 
+  const sakla = () => { try { sessionStorage.setItem(SAKLA, JSON.stringify({ sepet, onceki, not: notAlani.value, oncekiNot })); } catch { /* gizli sekme: yalnız bellekte */ } };
+  notAlani.addEventListener('input', sakla);
+
+  // Satır bir kez kurulur, sonra yalnız sayısı değişir: yeniden kurulursa basılan düğmenin odağı ve adet duyurusu kaybolur
+  const satirKur = (id) => {
+    const li = document.createElement('li');
+    li.dataset.id = id;
+    li.innerHTML = `<div><b></b><div class="not" style="text-align:left"></div></div>
+        <div class="adet"><button type="button" data-azalt aria-label="Bir azalt">−</button><output aria-live="polite"></output><button type="button" data-arttir aria-label="Bir arttır">+</button></div>`;
+    $('b', li).textContent = yemekler[id].ad;
+    $('[data-azalt]', li).onclick = () => {
+      if (--sepet[id] > 0) return sepetCiz();
+      delete sepet[id]; sepetCiz();
+      if (Object.keys(sepet).length) return $('#sepet-liste').focus();
+      $('#sepet').close();                                    // odak sepeti açan düğmeye döner; o da kapandıysa yemeğin Ekle düğmesine
+      if (document.activeElement === document.body) $(`[data-ekle="${id}"]`).focus({ preventScroll: true });
+    };
+    $('[data-arttir]', li).onclick = () => { sepet[id]++; sepetCiz(); };
+    return li;
+  };
   const sepetCiz = () => {
-    try { sessionStorage.setItem(SAKLA, JSON.stringify(sepet)); } catch { /* gizli sekme: yalnız bellekte */ }
+    sakla();
     const adet = Object.values(sepet).reduce((s, n) => s + n, 0);
     const toplam = Object.entries(sepet).reduce((s, [id, n]) => s + yemekler[id].fiyat * n, 0);
     const d = $('#sepet-ac');
-    if (d) { d.disabled = adet === 0; $('#sepet-sayac').textContent = adet; d.setAttribute('aria-label', `Siparişim: ${adet} ürün, ${tl(toplam)}`); }
+    if (d) { d.disabled = adet === 0 && !onceki; $('#sepet-sayac').textContent = adet; d.setAttribute('aria-label', `Siparişim: ${adet} ürün, ${tl(toplam)}`); }
     $$('[data-ekle]').forEach((b) => { const n = sepet[b.dataset.ekle] || 0; b.dataset.adet = n; b.setAttribute('aria-label', `${yemekler[b.dataset.ekle].ad} ekle${n ? ` (sepette ${n})` : ''}`); });
     const liste = $('#sepet-liste');
-    liste.replaceChildren(...Object.entries(sepet).map(([id, n]) => {
-      const li = document.createElement('li');
-      li.innerHTML = `<div><b></b><div class="not" style="text-align:left"></div></div>
-        <div class="adet"><button type="button" data-azalt aria-label="Bir azalt">−</button><output aria-live="polite"></output><button type="button" data-arttir aria-label="Bir arttır">+</button></div>`;
-      $('b', li).textContent = yemekler[id].ad;
+    for (const li of [...liste.children]) if (!sepet[li.dataset.id]) li.remove();
+    for (const [id, n] of Object.entries(sepet)) {
+      const li = $(`[data-id="${id}"]`, liste) || liste.appendChild(satirKur(id));
       $('.not', li).textContent = tl(yemekler[id].fiyat * n);
       $('output', li).textContent = n;
-      $('[data-azalt]', li).onclick = () => { sepet[id]--; if (sepet[id] <= 0) delete sepet[id]; sepetCiz(); if (!Object.keys(sepet).length) $('#sepet').close(); };
-      $('[data-arttir]', li).onclick = () => { sepet[id]++; sepetCiz(); };
-      return li;
-    }));
+    }
     $('#sepet-toplam').textContent = tl(toplam);
+    $('#gonderildi').hidden = !onceki; $('#sepet-ic').hidden = adet === 0;
   };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ekle]');
@@ -313,24 +348,38 @@ dialog[open] { animation: cik .42s var(--ease); }
   });
   $('#sepet-ac')?.addEventListener('click', () => $('#sepet').showModal());
 
-  const wa = (metin) => `https://wa.me/${isletme.whatsapp}?text=${encodeURIComponent(metin)}`;
+  // Çift dokunma aynı mesajı iki kez yazdırmasın: ikincisinde false döner
+  let son = { metin: '', an: 0 };
+  const waAc = (metin) => {
+    if (metin === son.metin && Date.now() - son.an < 3000) return false;
+    son = { metin, an: Date.now() };
+    const adres = `https://wa.me/${isletme.whatsapp}?text=${encodeURIComponent(metin)}`, pencere = window.open(adres, '_blank');
+    if (pencere) pencere.opener = null; else location.href = adres; // yeni pencere engellendi: aynı sekmede aç
+    return true;
+  };
   $('#sepet-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    masa = $('#sepet-masa').value.trim().slice(0, 8);
+    masa = $('#sepet-masa').value = $('#sepet-masa').value.trim().slice(0, 8);
     masaGoster();
+    if (!masa) { $('#sepet-masa').reportValidity(); return; }
+    if (!Object.keys(sepet).length) return;
     const satirlar = Object.entries(sepet).map(([id, n]) => `${n}× ${yemekler[id].ad} — ${tl(yemekler[id].fiyat * n)}`);
     const toplam = Object.entries(sepet).reduce((s, [id, n]) => s + yemekler[id].fiyat * n, 0);
-    const not = $('#sepet-not').value.trim().slice(0, 300);
-    const metin = [`${isletme.ad} — Masa ${masa || '?'} sipariş`, ...satirlar, `Toplam: ${tl(toplam)}`, not && `Not: ${not}`].filter(Boolean).join('\n');
-    window.open(wa(metin), '_blank', 'noopener');
+    const not = notAlani.value.trim();
+    const metin = [`${isletme.ad} — Masa ${masa} sipariş`, ...satirlar, `Toplam: ${tl(toplam)}`, not && `Not: ${not}`].filter(Boolean).join('\n');
+    if (!waAc(metin)) return;
+    // Gönderilen sepette kalırsa ikinci siparişe yeniden eklenir; WhatsApp'ta vazgeçen geri getirir
+    onceki = sepet; oncekiNot = not; sepet = {}; notAlani.value = '';
+    sepetCiz(); $('#gonderildi').focus();
   });
+  $('#geri-al').addEventListener('click', () => { for (const [id, n] of Object.entries(onceki || {})) sepet[id] = (sepet[id] || 0) + n; onceki = null; notAlani.value = [...new Set([oncekiNot, notAlani.value.trim()])].filter(Boolean).join('\n'); oncekiNot = ''; son.metin = ''; sepetCiz(); $('#sepet-liste').focus(); });
 
-  const garsonCagir = () => window.open(wa(`${isletme.ad} — Masa ${masa}: garson çağrısı`), '_blank', 'noopener');
+  const garsonCagir = () => waAc(`${isletme.ad} — Masa ${masa}: garson çağrısı`);
   $('#garson')?.addEventListener('click', () => { if (masa) garsonCagir(); else $('#masa-pen').showModal(); });
   $('#masa-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    masa = $('#masa-gir').value.trim().slice(0, 8);
-    if (!masa) return;
+    masa = $('#masa-gir').value = $('#masa-gir').value.trim().slice(0, 8);
+    if (!masa) { $('#masa-gir').reportValidity(); return; }
     masaGoster();
     $('#masa-pen').close();
     garsonCagir();
@@ -350,8 +399,8 @@ dialog[open] { animation: cik .42s var(--ease); }
   // Dokunmaya başlarken indirmeyi başlat: tık gelene kadar kazanç
   document.addEventListener('pointerdown', (e) => { if (e.target.closest('[data-3d]')) mvYukle().catch(() => {}); }, { passive: true });
 
-  const pen = $('#izle'), sahne = $('#sahne'), yuk = $('#yukleme'), arDug = $('#ar'), arNot = $('#ar-not');
-  let mv = null, sonModel = '';
+  const pen = $('#izle'), sahne = $('#sahne'), yuk = $('#yukleme'), foto = $('#izle-foto'), arDug = $('#ar'), arNot = $('#ar-not');
+  let mv = null, sonModel = '', hataSayisi = 0;
   const olcuMetin = (o) => {
     if (!o) return '';
     const v = (n) => n.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
@@ -367,6 +416,7 @@ dialog[open] { animation: cik .42s var(--ease); }
     $('#izle-ad').textContent = y.ad;
     $('#izle-olcu').textContent = 'Gerçek boyut: ' + olcuMetin(y.olcu);
     arDug.hidden = true; arNot.hidden = true; yuk.hidden = false; yuk.style.setProperty('--yuzde', 0);
+    foto.src = $('img', b.closest('.eser')).src; foto.hidden = false;
     pen.showModal();
     try { await mvYukle(); } catch {
       yuk.hidden = true; arNot.hidden = false; arNot.textContent = '3D görüntüleyici yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.'; return;
@@ -379,20 +429,21 @@ dialog[open] { animation: cik .42s var(--ease); }
         'camera-orbit': '30deg 62deg auto', 'interaction-prompt': 'none', loading: 'eager' })) mv.setAttribute(k, v);
       mv.addEventListener('progress', (ev) => yuk.style.setProperty('--yuzde', ev.detail.totalProgress));
       mv.addEventListener('load', () => {
-        yuk.hidden = true;
+        yuk.hidden = true; foto.hidden = true;
         arDug.hidden = !mv.canActivateAR;
         arNot.hidden = mv.canActivateAR;
         arNot.textContent = 'Masanızda gerçek boyutta görmek için menüyü telefonunuzdan açın.';
       });
-      mv.addEventListener('error', () => { yuk.hidden = true; arNot.hidden = false; arNot.textContent = 'Model açılamadı. Lütfen tekrar deneyin.'; });
+      // model-viewer inmeyen adresi hatırlar, yeniden istemez: hatada baştan kurulur, adres # ekiyle değişir
+      mv.addEventListener('error', () => { hataSayisi++; mv?.remove(); mv = null; yuk.hidden = true; arDug.hidden = true; foto.hidden = false; arNot.hidden = false; arNot.textContent = '3D görünüm açılamadı. Kapatıp yeniden deneyin.'; });
       mv.addEventListener('ar-status', (ev) => {
         if (ev.detail.status === 'failed') { arNot.hidden = false; arNot.textContent = 'Bu cihazda AR açılamadı. 3D görünümü kullanabilirsiniz.'; }
       });
       sahne.prepend(mv);
     }
     mv.alt = `${y.ad}, 3D model`;
-    if (sonModel === y.model && mv.loaded) { yuk.hidden = true; arDug.hidden = !mv.canActivateAR; arNot.hidden = mv.canActivateAR; }
-    else { sonModel = y.model; mv.src = y.model; }
+    if (sonModel === y.model && mv.loaded) { yuk.hidden = true; foto.hidden = true; arDug.hidden = !mv.canActivateAR; arNot.hidden = mv.canActivateAR; }
+    else { sonModel = y.model; mv.src = y.model + (hataSayisi ? `#${hataSayisi}` : ''); }
   });
   arDug.addEventListener('click', () => mv?.activateAR());
   pen.addEventListener('close', () => { if (mv) mv.cameraOrbit = '30deg 62deg auto'; });

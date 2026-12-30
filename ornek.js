@@ -34,7 +34,7 @@ button:focus-visible{outline:3px solid #2f6fde;outline-offset:2px}</style><dialo
     if (a && DEMO.test(a.href)) { e.preventDefault(); e.stopPropagation(); anlat(a.href); }
   }, true);
   const ac = window.open;
-  window.open = (u, ...k) => (DEMO.test(String(u)) ? (anlat(String(u)), null) : ac.call(window, u, ...k));
+  window.open = (u, ...k) => (DEMO.test(String(u)) ? (anlat(String(u)), {}) : ac.call(window, u, ...k)); // null dönerse sayfa pencereyi engellendi sanıp aynı sekmede açar
 
   // Site asistanı örneği: vitrinden ?asistan ile gelinir, sayfalar arasında sürer; vitrine dönünce kapanır
   const kok = new URL('.', document.currentScript.src);
